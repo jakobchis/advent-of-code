@@ -37,26 +37,30 @@ const part2 = () => {
   const startY = grid.findIndex((row) => row.some((c) => c === "S"));
   const startX = grid[startY].findIndex((c) => c === "S");
 
-  let numTimelines = 0;
-
-  // TODO memoize calls to shootBeam
+  const memo = {};
 
   const shootBeam = (startY, startX, grid) => {
+    const key = `${startY},${startX}`;
+    if (key in memo) {
+      return memo[key];
+    }
+
+    let totalFromHere = 0;
     for (let y = startY; y < grid.length; y++) {
       if (grid[y][startX] === "^") {
-        numTimelines += 1;
-
-        shootBeam(y, startX - 1, grid);
-        shootBeam(y, startX + 1, grid);
-
+        totalFromHere =
+          1 + shootBeam(y, startX - 1, grid) + shootBeam(y, startX + 1, grid);
         break;
       }
     }
+
+    memo[key] = totalFromHere;
+    return totalFromHere;
   };
 
   shootBeam(startY, startX, grid);
 
-  return numTimelines;
+  return Number(memo[`${startY},${startX}`]) + 1;
 };
 
 console.log(part1());
