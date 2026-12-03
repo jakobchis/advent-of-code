@@ -9,8 +9,8 @@
       "request": "launch",
       "name": "Launch Program",
       "skipFiles": ["<node_internals>/**"],
-      "program": "${workspaceFolder}/AOC2026/day-02.js",
-      "cwd": "${workspaceFolder}/AOC2026"
+      "program": "${file}",
+      "cwd": "${fileDirname}"
     }
   ]
 }
